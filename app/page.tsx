@@ -7,8 +7,7 @@ const RATES = { USD: 1350, GBP: 1710, EUR: 1460 };
 const SOLAR_DATA = {
   title: "Solar City Apo",
   location: "Burum West District, Abuja",
-  image: "/solarcityapo.jpg", // Fallback image
-  video: "/AI_Video_Refinement_Request.mp4", // Your MP4 file
+  image: "/solarcityapo.jpg", // Ensure this file is in your 'public' folder
   plots: [
     { size: "170SQM", type: "3 Bed Terrace", price: 4500000 },
     { size: "250SQM", type: "4 Bed Semi Detached", price: 6700000 },
@@ -29,6 +28,7 @@ export default function SolarCityApp() {
   const facilitatorFee = landPrice * 0.05;
   const totalInvestment = landPrice + facilitatorFee + buildCost;
   
+  // Resale Logic: ₦85M baseline equity + (Build Cost * 1.5 multiplier)
   const estResaleValue = (buildCost * 1.5) + 85000000; 
   const projectedProfit = estResaleValue - totalInvestment;
 
@@ -43,29 +43,19 @@ export default function SolarCityApp() {
   };
 
   return (
-    <main className="min-h-screen bg-gray-50 pb-20 font-sans">
+    <main className="min-h-screen bg-gray-50 pb-20 font-sans text-gray-900">
       <div className="max-w-md mx-auto bg-white shadow-2xl overflow-hidden rounded-b-[40px]">
         
-        {/* Header Video Section */}
-        <div className="relative h-64 bg-slate-900 overflow-hidden">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="w-full h-full object-cover opacity-90"
-          >
-            <source src={SOLAR_DATA.video} type="video/mp4" />
-            {/* Fallback image if video fails to load */}
-            <img src={SOLAR_DATA.image} className="w-full h-full object-cover" alt="Solar City Fallback" />
-          </video>
-          
-          <div className="absolute top-4 left-4 bg-green-600 text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-lg uppercase tracking-wider z-10">
-            Estate Preview
+        {/* Header Image Only */}
+        <div className="relative h-64 bg-slate-200">
+          <img 
+            src={SOLAR_DATA.image} 
+            className="w-full h-full object-cover" 
+            alt="Solar City Apo" 
+          />
+          <div className="absolute top-4 left-4 bg-green-600 text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-lg uppercase tracking-wider">
+            FCDA C of O Verified
           </div>
-
-          {/* Gradient overlay for readability */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
         </div>
 
         <div className="p-6 space-y-6">
@@ -87,7 +77,7 @@ export default function SolarCityApp() {
             ))}
           </div>
 
-          {/* Land Selection */}
+          {/* Selection List */}
           <div className="space-y-2">
             <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1">Investment Plan</p>
             <div className="grid grid-cols-1 gap-2">
@@ -139,7 +129,7 @@ export default function SolarCityApp() {
             </div>
           </div>
 
-          {/* Payment Card */}
+          {/* 50% Deposit Breakdown */}
           <div className="bg-red-50 rounded-2xl p-5 border border-red-100">
              <p className="text-[10px] font-black text-red-700 uppercase mb-3">50% Deposit Plan</p>
              <div className="grid grid-cols-2 gap-4">
